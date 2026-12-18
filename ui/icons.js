@@ -1,4 +1,5 @@
 const paths={
+  upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
   overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   shield:'M12 2 3.5 5.5v6q0 6.5 8.5 10.5 8.5-4 8.5-10.5v-6z M8.5 12l2.3 2.3 4.8-5',
   chart:'M3 20V10h5v10zM10 20V6h5v14zM17 20V2h4v18z',

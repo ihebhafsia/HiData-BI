@@ -278,3 +278,32 @@ dialog input,.options>*{width:100%}
  .tools .primary span:last-child,.tools .control[data-text="Knowledge work"]>span{display:none}
 }
 @media(hover:none){.column:hover:not(:focus-visible) .tooltip{display:none}}
+nav a[href="#analyze"]:not([aria-current=page]){color:var(--gold)}
+.tools a.primary{display:inline-flex}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:320px;border:1px dashed color-mix(in srgb,var(--gold) 50%,var(--line));background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--gold) 7%,transparent),transparent 65%),var(--card)}
+.drop.over{border-color:var(--gold);background:var(--sub)}
+.upload-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;color:var(--gold);background:color-mix(in srgb,var(--gold) 11%,transparent);margin-bottom:18px}
+.upload-icon svg{width:27px;height:27px}
+.drop h2{font-size:22px;overflow-wrap:anywhere}
+.drop small,.filebar,.filebar b{display:flex;align-items:center;gap:9px}
+.drop small svg{color:var(--mint);width:15px}
+.drop .filters{justify-content:center;margin:15px 0 20px}
+.drop p.coral{color:var(--coral)}
+.filebar{flex-wrap:wrap}
+.filebar b{margin-right:auto;overflow-wrap:anywhere;min-width:0;font-weight:550}
+.filebar b svg{color:var(--gold)}
+#field{width:100%;max-width:100%;text-overflow:ellipsis}
+.preview td,.preview th{min-width:125px;white-space:normal;overflow-wrap:anywhere}
+.card .finding{overflow-wrap:anywhere}
+@media(max-width:740px){
+ .filebar b{flex-basis:100%}
+ .filebar{gap:6px}
+ .filebar button{font-size:11px;padding-inline:8px}
+ .tools{gap:6px}
+ .tools :is(.control,.primary){padding:0 8px;gap:5px}
+ .tools [data-action=export] span,.tools #splitWrap span:first-child{display:none}
+ .tools #splitWrap[data-text="Knowledge work"]{font-size:11px}
+}
+@media(max-width:385px){
+ .tools .primary span,.filebar button svg{display:none}
+}

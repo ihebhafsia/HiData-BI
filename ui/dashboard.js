@@ -1,3 +1,4 @@
+import {createAnalyzer} from './analyze.js';
 import {mountArt} from './art.js';
 import {icon} from './icons.js';
 const $=id=>document.getElementById(id);
@@ -10,6 +11,7 @@ const pages={
   eligibility:['Eligibility','ring','Training eligibility'],
   governance:['Governance','shield','Data governance'],
   explorer:['Data explorer','table','Data explorer'],
+  analyze:['Analyze file','upload','Analyze a dataset'],
   powerbi:['Power BI','chart','Power BI workspace'],
   method:['Methodology','book','Methodology']
 };
@@ -22,11 +24,12 @@ const scope=s=>s.split?label(s.split):'All splits';
 const link=(key,text)=>`<a class="more" href="#${key}">${text} ${icon('arrow')}</a>`;
 const expand=(key,name)=>`<button class="icon expand" data-action="${key}" aria-label="Expand ${name}">${icon('expand')}</button>`;
 const section=(title,body,action='',classes='')=>`<section class="card ${classes}"><div class="heading"><h2>${title}</h2>${action}</div>${body}</section>`;
+const analyzer=createAnalyzer({safe,fmt,pct,section,download,getReport:()=>report});
 const navLink=key=>`<a href="#${key}">${icon(pages[key][1])}${pages[key][0]}</a>`;
 
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 $('nav').innerHTML='<small>Analytics</small>'+Object.keys(pages).slice(0,4).map(navLink).join('')+
-  '<small>Resources</small>'+['powerbi','method'].map(navLink).join('');
+  navLink('analyze')+'<small>Resources</small>'+['powerbi','method'].map(navLink).join('');
 mountArt(document.querySelector('canvas'));
 if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('kbd').textContent='Ctrl K';
 function theme(){
@@ -219,9 +222,20 @@ function render(){
   document.querySelector('h1').textContent=pages[key][2];
   $('pageName').textContent=pages[key][0];
   document.title=pages[key][2]+' · HiData BI';
+  const local=key==='analyze';
+  $('reportLabel').hidden=local;
+  $('privateLabel').hidden=!local;
+  document.querySelector('.tools').hidden=local||!report;
+  document.querySelector('footer').hidden=local;
+  $('privacy').hidden=!local;
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+key?'page':'false'));
+  if(local){$('view').innerHTML=analyzer.render();return}
+  if(!report){
+    $('view').innerHTML='<p role="alert">The report is unavailable. <a class="more" href="#analyze">Analyze a local file</a><a class="more" href="">Retry</a></p>';
+    return;
+  }
   $('splitWrap').hidden=!['overview','eligibility'].includes(key);
   $('splitWrap').dataset.text=$('split').selectedOptions[0].text;
-  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+key?'page':'false'));
   $('view').innerHTML=({overview,eligibility,governance,explorer,powerbi,method})[key](selection());
   if(key==='explorer')table();
 }
@@ -251,9 +265,8 @@ function menu(){
     <button data-action="print">${icon('print')}Print current view / Save PDF</button></div>`);
 }
 function search(){
-  if(!report)return;
   show('Search dashboard',`<input id="jump" placeholder="Find a page or split…" aria-label="Find a page or split">
-    <div class="options" id="results">${Object.keys(pages).map(navLink).join('')}${splits.map(s=>`<button data-jump="${safe(s.split)}">${icon('layers')}${label(s.split)} · Split</button>`).join('')}</div>
+    <div class="options" id="results">${Object.keys(pages).map(navLink).join('')}${(report?splits:[]).map(s=>`<button data-jump="${safe(s.split)}">${icon('layers')}${label(s.split)} · Split</button>`).join('')}</div>
     <p hidden id="empty">No matching page or split.</p>`);
   $('jump').focus();
 }
@@ -263,7 +276,7 @@ function go(){
   const hash=location.hash.slice(1);
   if(hash==='content'&&$('view').querySelector('section'))return;
   state.page=Object.hasOwn(pages,hash)?hash:'overview';
-  if(report)render();
+  render();
   window.scrollTo(0,0);
 }
 function switchChart(percent){
@@ -303,7 +316,8 @@ document.addEventListener('click',event=>{
   if(target.matches('a[href^="#"]')){
     modal.close();
     document.body.classList.remove('open');
-    if(target.hash===location.hash&&target.hash!=='#content')go();
+    if(target.hash==='#content'){event.preventDefault();$('content').focus();return}
+    if(target.hash===location.hash)go();
     if(target.hash==='#explorer'&&state.page==='eligibility')Object.assign(state,{dataset:'splits',query:'',sort:''});
   }
   if(split||jump){
@@ -379,9 +393,9 @@ try{
   for(const s of splits)$('split').insertAdjacentHTML('beforeend',`<option value="${safe(s.split)}">${label(s.split)}</option>`);
   $('rev').innerHTML=icon('branch')+safe(summary.revision.slice(0,8));
   go();
-  document.querySelector('.tools').hidden=false;
+
 }catch(error){
   console.error(error);
   report=null;
-  $('view').innerHTML='<p role="alert">Unable to load the published report. <a href="">Try again</a></p>';
+  go();
 }

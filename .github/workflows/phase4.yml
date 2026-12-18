@@ -53,4 +53,8 @@ jobs:
           git add analytics/bi-report.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Phase 4: publish BI report"
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            if [ "$attempt" -lt 5 ]; then sleep $((attempt * 5)); fi
+          done
+          exit 1

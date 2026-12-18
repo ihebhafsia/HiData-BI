@@ -1,0 +1,25 @@
+const paths={
+  overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  shield:'M12 2 3.5 5.5v6q0 6.5 8.5 10.5 8.5-4 8.5-10.5v-6z M8.5 12l2.3 2.3 4.8-5',
+  chart:'M3 20V10h5v10zM10 20V6h5v14zM17 20V2h4v18z',
+  table:'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
+  ring:'M10 3a9 9 0 1 0 11 11H10z M14 2v8h8a9 9 0 0 0-8-8z',
+  panel:'M4 3.5h16q1.5 0 1.5 2v13q0 2-2 2h-15q-2 0-2-2v-13q0-2 1.5-2M9 4v16',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  moon:'M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13z',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+  github:'M9 22v-4q-5 1-6-3m12 7v-4c0-1-.3-1.6-1-2 4-.4 7-2 7-7a5 5 0 0 0-1.5-4 5 5 0 0 0 0-3q-2-.2-4 1a13 13 0 0 0-7 0q-2-1.2-4-1a5 5 0 0 0 0 3A5 5 0 0 0 3 9q0 6.5 7 7-1 .5-1 2',
+  layers:'M12 2 1.5 7.5 12 13l10.5-5.5zM2 12l10 5.4L22 12M2 16.5 12 22l10-5.5',
+  database:'M21 6a9 3.5 0 1 1-18 0 9 3.5 0 1 1 18 0v12a9 3.5 0 0 1-18 0V6M3 12a9 3.5 0 0 0 18 0',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01',
+  check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12l3 3 5-6',
+  award:'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7M9.5 9l2 2 3-4',
+  download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
+  down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',external:'M6 18 18 6H7m11 0v11',arrow:'M3 12h18m-7-7 7 7-7 7',
+  expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',close:'M5 5l14 14M5 19 19 5',
+  code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16', print:'M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6z',
+  spark:'M10 3q0 9 9 9-9 0-9 10 0-10-9-10 9 0 9-9M19 2v6m-3-3h6',
+  branch:'M7 5v11m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0m0 0q7 0 7-10m3-3a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+};
+export const icon=name=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;

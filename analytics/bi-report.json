@@ -1,0 +1,294 @@
+{
+  "overview": {
+    "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+    "tasks": 4923,
+    "eligible": 917,
+    "not_eligible": 1114,
+    "unknown": 2892,
+    "qualified": 502,
+    "usage_known": 1114,
+    "eligible_pct": 18.63,
+    "eligible_among_known_pct": 45.15,
+    "metadata_completeness_pct": 82.99
+  },
+  "splits": [
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "split": "hard",
+      "tasks": 2326,
+      "eligible": 917,
+      "unknown": 1166,
+      "qualified": 0,
+      "eligible_pct": 39.42,
+      "unknown_pct": 50.13,
+      "share_pct": 47.25,
+      "eligibility_rank": 1
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "split": "coding",
+      "tasks": 885,
+      "eligible": 0,
+      "unknown": 14,
+      "qualified": 0,
+      "eligible_pct": 0.0,
+      "unknown_pct": 1.58,
+      "share_pct": 17.98,
+      "eligibility_rank": 2
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "split": "cyber",
+      "tasks": 1000,
+      "eligible": 0,
+      "unknown": 1000,
+      "qualified": 0,
+      "eligible_pct": 0.0,
+      "unknown_pct": 100.0,
+      "share_pct": 20.31,
+      "eligibility_rank": 2
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "split": "knowledge_work",
+      "tasks": 712,
+      "eligible": 0,
+      "unknown": 712,
+      "qualified": 502,
+      "eligible_pct": 0.0,
+      "unknown_pct": 100.0,
+      "share_pct": 14.46,
+      "eligibility_rank": 2
+    }
+  ],
+  "licenses": [
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "Apache-2.0",
+      "eligibility": "eligible",
+      "tasks": 763
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "Apache-2.0",
+      "eligibility": "not_eligible",
+      "tasks": 313
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "Apache-2.0",
+      "eligibility": "unknown",
+      "tasks": 1805
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "BSD-2-Clause",
+      "eligibility": "not_eligible",
+      "tasks": 40
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "BSD-2-Clause",
+      "eligibility": "unknown",
+      "tasks": 1
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "BSD-3-Clause",
+      "eligibility": "not_eligible",
+      "tasks": 207
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "BSD-3-Clause",
+      "eligibility": "unknown",
+      "tasks": 2
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "CC-BY-4.0",
+      "eligibility": "unknown",
+      "tasks": 431
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "CC-BY-4.0 (KL3M Data Project, ALEA Institute); the filings are public records",
+      "eligibility": "unknown",
+      "tasks": 5
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "CC-BY-4.0 (KL3M Data Project, ALEA Institute); the filings are public records; original task material",
+      "eligibility": "unknown",
+      "tasks": 8
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "CC-BY-SA-4.0",
+      "eligibility": "unknown",
+      "tasks": 45
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "FDIC BankFind data: US Government work, public domain (https://www.fdic.gov/about/website-policies); SEC filing text: CC-BY-4.0 (KL3M Data Project, ALEA Institute); the filings are public records",
+      "eligibility": "unknown",
+      "tasks": 2
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "MIT",
+      "eligibility": "eligible",
+      "tasks": 8
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "MIT",
+      "eligibility": "not_eligible",
+      "tasks": 546
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "MIT",
+      "eligibility": "unknown",
+      "tasks": 211
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "ODC-By-1.0",
+      "eligibility": "eligible",
+      "tasks": 146
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "ODC-By-1.0",
+      "eligibility": "not_eligible",
+      "tasks": 8
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "ODC-By-1.0",
+      "eligibility": "unknown",
+      "tasks": 332
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "public domain, US Government work (FTA National Transit Database, https://www.transit.dot.gov/ntd)",
+      "eligibility": "unknown",
+      "tasks": 3
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "public domain, US Government works (Census Bureau: https://www.census.gov/about/policies/open-gov/open-data.html; BEA: https://www.bea.gov/open-data; BLS: https://www.bls.gov/opub/copyright-information.htm)",
+      "eligibility": "unknown",
+      "tasks": 4
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "SEC filings (public records) via the CC0 Hub compilation; original task adaptation",
+      "eligibility": "unknown",
+      "tasks": 9
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "source_license": "U.S. Government works (BLS, Census Bureau), public domain. Original task adaptation.",
+      "eligibility": "unknown",
+      "tasks": 34
+    }
+  ],
+  "quality": [
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "quality_bar": "held-out-dev-panel",
+      "tasks": 100,
+      "qualified": 0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "quality_bar": "historical-coding-validation",
+      "tasks": 885,
+      "qualified": 0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "quality_bar": "historical-openenv-authorization-controls",
+      "tasks": 1000,
+      "qualified": 0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "quality_bar": "nine-point",
+      "tasks": 502,
+      "qualified": 502
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "quality_bar": "six-control-gate2",
+      "tasks": 2226,
+      "qualified": 0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "quality_bar": "three-test",
+      "tasks": 210,
+      "qualified": 0
+    }
+  ],
+  "coverage": [
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "usage",
+      "tasks": 4923,
+      "populated": 1114,
+      "coverage_pct": 22.63
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "training_admissible",
+      "tasks": 4923,
+      "populated": 2031,
+      "coverage_pct": 41.26
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "nine_point_qualified",
+      "tasks": 4923,
+      "populated": 4923,
+      "coverage_pct": 100.0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "pool",
+      "tasks": 4923,
+      "populated": 4923,
+      "coverage_pct": 100.0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "quality_bar",
+      "tasks": 4923,
+      "populated": 4923,
+      "coverage_pct": 100.0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "source_license",
+      "tasks": 4923,
+      "populated": 4923,
+      "coverage_pct": 100.0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "split",
+      "tasks": 4923,
+      "populated": 4923,
+      "coverage_pct": 100.0
+    },
+    {
+      "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+      "field": "task_id",
+      "tasks": 4923,
+      "populated": 4923,
+      "coverage_pct": 100.0
+    }
+  ]
+}

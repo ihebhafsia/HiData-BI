@@ -1,0 +1,18 @@
+{
+  "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+  "warehouse_rows": 4923,
+  "split_counts": {
+    "coding": 885,
+    "cyber": 1000,
+    "hard": 2326,
+    "knowledge_work": 712
+  },
+  "eligibility": {
+    "eligible": 917,
+    "not_eligible": 1114,
+    "unknown": 2892
+  },
+  "missing_usage": 3809,
+  "missing_training_admissible": 2892,
+  "idempotent_reload": true
+}

@@ -1,0 +1,29 @@
+{
+  "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+  "input_rows": 4923,
+  "output_rows": 4923,
+  "cross_split_duplicate_id_occurrences": 0,
+  "split_counts": {
+    "hard": 2326,
+    "cyber": 1000,
+    "coding": 885,
+    "knowledge_work": 712
+  },
+  "eligibility": {
+    "unknown": 2892,
+    "not_eligible": 1114,
+    "eligible": 917
+  },
+  "missing": {
+    "task_id": 0,
+    "pool": 0,
+    "quality_bar": 0,
+    "source_license": 0,
+    "training_admissible": 2892,
+    "nine_point_qualified": 0,
+    "usage": 3809,
+    "split": 0,
+    "source_revision": 0,
+    "eligibility_status": 0
+  }
+}

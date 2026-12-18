@@ -1,0 +1,35 @@
+name: Phase 1 data profiling
+on:
+  push:
+    paths:
+      - '.github/workflows/phase1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Profile live dataset at immutable revision
+        run: |
+          REV=$(python -c "from huggingface_hub import HfApi; print(HfApi().dataset_info('harness-hub/UltraTerminal').sha)")
+          python profile_data.py --revision "$REV" --output reports/profile.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-profile
+          path: reports/profile.json
+      - name: Publish aggregate report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/profile.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Phase 1: publish real dataset profile"
+          git push

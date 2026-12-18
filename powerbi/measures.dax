@@ -1,0 +1,15 @@
+// Create these measures individually in Power BI Desktop.
+// Set percentages to Percentage format.
+Total Tasks = SUM(Splits[tasks])
+Eligible Tasks = SUM(Splits[eligible])
+Unknown Tasks = SUM(Splits[unknown])
+Not Eligible Tasks = [Total Tasks] - [Eligible Tasks] - [Unknown Tasks]
+Known Eligibility Tasks = [Total Tasks] - [Unknown Tasks]
+Eligibility Rate = DIVIDE([Eligible Tasks], [Total Tasks])
+Known Eligibility Rate = DIVIDE([Eligible Tasks], [Known Eligibility Tasks])
+Unknown Rate = DIVIDE([Unknown Tasks], [Total Tasks])
+Qualified Tasks = SUM(Splits[qualified])
+Qualification Rate = DIVIDE([Qualified Tasks], [Total Tasks])
+Metadata Completeness = DIVIDE(SUM(Coverage[populated]), SUM(Coverage[tasks]))
+License Tasks = SUM(Licenses[tasks])
+Quality Tasks = SUM(Quality[tasks])

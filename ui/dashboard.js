@@ -209,7 +209,7 @@ function method(){
     ['Warehouse','The pipeline loads the records into PostgreSQL during CI.'],
     ['SQL','SQL groups tasks by split, license and quality criteria, and measures field coverage.'],
     ['Report','The pipeline publishes a JSON snapshot of the aggregate tables.'],
-    ['Vercel','The site loads the published snapshot. The numbers change only when a new report is deployed.']
+    ['Vercel','The API reads the latest PostgreSQL publication when connected. A validated snapshot keeps the dashboard available if the database is offline.']
   ];
   return section('Data pipeline',`<div class="pipeline">${stages.map(([name,desc],i)=>`<button data-stage="${i}" aria-pressed="${!i}">${name}</button><p id="stage${i}" ${i?'hidden':''}>${desc}</p>`).join('')}</div>`)+
     section('How to read the report',`<p>Eligibility uses the training admissibility field. Unknown means the field was missing. Among the ${fmt(summary.tasks-summary.unknown)} tasks with a known status, ${summary.eligible_among_known_pct}% are eligible.</p><p>Qualified counts tasks with the nine-point flag. This is a quality label and has no bearing on permissions.</p><p>Metadata completeness divides populated cells by all cells across the ${report.coverage.length} tracked fields. Split filters apply only to split-level counts.</p>`);
@@ -359,9 +359,20 @@ document.addEventListener('change',e=>{
 });
 window.addEventListener('hashchange',go);
 try{
-  const res=await fetch('./analytics/bi-report.json');
-  if(!res.ok)throw Error('Report unavailable');
-  report=await res.json();
+  let source='snapshot';
+  try{
+    const res=await fetch('/api/report',{signal:AbortSignal.timeout(7500)});
+    if(!res.ok)throw Error('API unavailable');
+    ({report,source}=await res.json());
+    if(!report?.overview)throw Error('Invalid report');
+  }catch{
+    const res=await fetch('./analytics/bi-report.json');
+    if(!res.ok)throw Error('Report unavailable');
+    report=await res.json();
+    source='fallback';
+  }
+  document.querySelector('.source small').lastChild.textContent=
+    source==='postgresql'?'PostgreSQL report':source==='snapshot'?'Published snapshot':'Backup snapshot';
   summary=report.overview;
   splits=report.splits.map(s=>({...s,not_eligible:s.tasks-s.eligible-s.unknown}));
   if(!summary.tasks||splits.reduce((n,s)=>n+s.tasks,0)!==summary.tasks)throw Error('Invalid totals');

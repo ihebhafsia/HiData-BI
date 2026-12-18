@@ -25,7 +25,7 @@ function kind(value){
   if(/^\d{4}-\d\d-\d\d$/.test(str)&&!isNaN(Date.parse(str))&&new Date(str).toISOString().startsWith(str))return 'Date';
   return 'Text';
 }
-function profile(rows){
+function profile(rows,retain){
   if(!Array.isArray(rows)||!rows.length)throw Error('Select a file with at least one data row.');
   const keys=new Set();
   for(const row of rows){
@@ -66,6 +66,7 @@ function profile(rows){
   const missing=fields.reduce((n,f)=>n+f.missing,0);
   const cells=rows.length*fields.length;
   const quality=assess(columns,rows.length,duplicateRows,kind);
+  retain?.(columns.map(c=>c.series));
   return {rows:rows.length,fields,missing,cells,duplicates:duplicateRows.length,preview,quality};
 }
 export {limits,checkSize,profile};

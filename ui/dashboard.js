@@ -1,3 +1,4 @@
+import {createAnalyst} from './analyst.js';
 import {createAnalyzer} from './analyze.js';
 import {mountArt} from './art.js';
 import {icon} from './icons.js';
@@ -11,6 +12,7 @@ const pages={
   eligibility:['Eligibility','ring','Training eligibility'],
   governance:['Governance','shield','Data governance'],
   explorer:['Data explorer','table','Data explorer'],
+  analyst:['AI analyst','spark','Ask HiData'],
   analyze:['Analyze file','upload','Analyze a dataset'],
   powerbi:['Power BI','chart','Power BI workspace'],
   method:['Methodology','book','Methodology']
@@ -24,12 +26,13 @@ const scope=s=>s.split?label(s.split):'All splits';
 const link=(key,text)=>`<a class="more" href="#${key}">${text} ${icon('arrow')}</a>`;
 const expand=(key,name)=>`<button class="icon expand" data-action="${key}" aria-label="Expand ${name}">${icon('expand')}</button>`;
 const section=(title,body,action='',classes='')=>`<section class="card ${classes}"><div class="heading"><h2>${title}</h2>${action}</div>${body}</section>`;
-const analyzer=createAnalyzer({safe,fmt,pct,section,download,getReport:()=>report});
+const analyst=createAnalyst({safe,download,getReport:()=>report});
+const analyzer=createAnalyzer({safe,fmt,pct,section,download,getReport:()=>report,setFile:analyst.setFile});
 const navLink=key=>`<a href="#${key}">${icon(pages[key][1])}${pages[key][0]}</a>`;
 
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 $('nav').innerHTML='<small>Analytics</small>'+Object.keys(pages).slice(0,4).map(navLink).join('')+
-  navLink('analyze')+'<small>Resources</small>'+['powerbi','method'].map(navLink).join('');
+  navLink('analyst')+navLink('analyze')+'<small>Resources</small>'+['powerbi','method'].map(navLink).join('');
 mountArt(document.querySelector('canvas'));
 if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('kbd').textContent='Ctrl K';
 function theme(){
@@ -222,14 +225,14 @@ function render(){
   document.querySelector('h1').textContent=pages[key][2];
   $('pageName').textContent=pages[key][0];
   document.title=pages[key][2]+' · HiData BI';
-  const local=key==='analyze';
+  const local=key==='analyze'||key==='analyst';
   $('reportLabel').hidden=local;
   $('privateLabel').hidden=!local;
   document.querySelector('.tools').hidden=local||!report;
   document.querySelector('footer').hidden=local;
-  $('privacy').hidden=!local;
+  $('privacy').hidden=key!=='analyze';
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+key?'page':'false'));
-  if(local){$('view').innerHTML=analyzer.render();return}
+  if(local){$('view').innerHTML=key==='analyze'?analyzer.render():analyst.render();return}
   if(!report){
     $('view').innerHTML='<p role="alert">The report is unavailable. <a class="more" href="#analyze">Analyze a local file</a><a class="more" href="">Retry</a></p>';
     return;

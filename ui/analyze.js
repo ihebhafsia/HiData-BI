@@ -1,8 +1,8 @@
 import {qualityPanel} from './quality.js';
 import {icon} from './icons.js';
 // Files and profiles live only in this tab. No raw values go to the report API.
-function createAnalyzer({safe,fmt,pct,section,download,getReport}){
-  let result=null,name='',error='',job=null,selected=0;
+function createAnalyzer({safe,fmt,pct,section,download,getReport,setFile}){
+  let result=null,name='',error='',job=null,selected=0,reader=null;
   const root=document.getElementById('view');
   const controls=`<input hidden type="file" id="localFile" accept=".csv,.json,.parquet">`;
   function render(){
@@ -39,6 +39,7 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
     const sample=`<div class="scroll preview" tabindex="0"><table><thead><tr>${fields.map(c=>`<th>${safe(c.name)}</th>`).join('')}</tr></thead><tbody>
       ${preview.map(row=>`<tr>${row.map(v=>`<td>${v===null?'<small>Empty</small>':safe(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `${controls}<div class="filebar"><b>${icon('table')}${safe(name)}</b>
+      <a class="control file-ask" href="#analyst">${icon('spark')}Ask HiData</a>
       ${action('choose','New file','upload')}${action('save','Summary JSON','download','primary')}${action('reset','Clear','close')}</div>
       <div class="metrics">${stats.map(([key,value,glyph,color])=>`<article class="card metric ${color}"><h2>${icon(glyph)}${key}</h2><strong>${value}</strong></article>`).join('')}</div>
       ${qualityPanel(result,{safe,fmt})}
@@ -55,6 +56,9 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
         <div class="track gold"><i style="width:${100*count/n}%"></i></div></div>`).join('');
   }
   function dispose(){
+    reader?.terminate();
+    reader=null;
+    setFile(null);
     if(job){clearTimeout(job.timeout);job.worker.terminate()}
     job=null;
     result=null;
@@ -72,10 +76,29 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
     function finish(data){
       if(job?.worker!==worker)return;
       clearTimeout(job.timeout);
-      worker.terminate();
       job=null;
       error=data.error||'';
       result=data.profile;
+      if(result){
+        reader=worker;
+        let pending=null;
+        worker.onmessage=({data})=>{
+          if(!pending)return;
+          const {resolve,reject}=pending;
+          pending=null;
+          if(data.answer)resolve(data.answer);
+          else reject(Error('Analysis failed'));
+        };
+        worker.onerror=()=>{pending?.reject(Error('Worker stopped'));pending=null;reader=null;setFile(null)};
+        function ask(question,context){
+          return new Promise((resolve,reject)=>{
+            if(reader!==worker||pending)return reject(Error('File unavailable'));
+            pending={resolve,reject};
+            worker.postMessage({question,context});
+          });
+        }
+        setFile({name,profile:result,ask});
+      }else worker.terminate();
       repaint();
     }
     job={worker,timeout:setTimeout(()=>finish({error:'Analysis timed out. Try a smaller file.'}),20000)};

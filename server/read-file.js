@@ -37,19 +37,19 @@ async function parquet(file){
     throw Error('Unable to read this Parquet file. Use a flat, unencrypted table.');
   }
 }
-async function analyze(file){
+async function analyze(file,retain){
   if(!file.size||file.size>limits.bytes)throw Error('Choose a nonempty file up to 5 MB.');
   const ext=file.name.split('.').pop().toLowerCase();
   const buffer=await file.arrayBuffer();
-  if(ext==='parquet')return profile(await parquet(buffer));
+  if(ext==='parquet')return profile(await parquet(buffer),retain);
   if(!['csv','json'].includes(ext))throw Error('Choose a CSV, JSON or Parquet file.');
   let text;
   try{text=new TextDecoder('utf-8',{fatal:true}).decode(buffer)}
   catch{throw Error('Save the file as UTF-8 and try again.')}
-  if(ext==='csv')return profile(csv(text));
+  if(ext==='csv')return profile(csv(text),retain);
   let rows;
   try{rows=JSON.parse(text)}
   catch{throw Error('Invalid JSON. Use an array of objects.')}
-  return profile(rows);
+  return profile(rows,retain);
 }
 export {analyze};

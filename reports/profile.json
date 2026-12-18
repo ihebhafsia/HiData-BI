@@ -1,0 +1,276 @@
+{
+  "dataset": "harness-hub/UltraTerminal",
+  "revision": "bcf9795872190c41f407e20f54dbb053e0b2c298",
+  "configs": {
+    "default": {
+      "coding": {
+        "rows": 885,
+        "columns": [
+          "bundle_archive",
+          "bundle_sha256",
+          "docker_image",
+          "instruction",
+          "nine_point_qualified",
+          "pool",
+          "quality_bar",
+          "source_license",
+          "source_record_json",
+          "task_id",
+          "task_path",
+          "task_repo",
+          "task_revision",
+          "task_url",
+          "training_admissible",
+          "usage",
+          "validation_record_json"
+        ],
+        "missing": {
+          "bundle_archive": 871,
+          "bundle_sha256": 871,
+          "docker_image": 215,
+          "instruction": 0,
+          "nine_point_qualified": 0,
+          "pool": 0,
+          "quality_bar": 0,
+          "source_license": 0,
+          "source_record_json": 0,
+          "task_id": 0,
+          "task_path": 0,
+          "task_repo": 0,
+          "task_revision": 14,
+          "task_url": 0,
+          "training_admissible": 14,
+          "usage": 14,
+          "validation_record_json": 871
+        },
+        "duplicate_task_ids": 0,
+        "distributions": {
+          "pool": {
+            "coding_baseline": 871,
+            "coding_additions": 14
+          },
+          "quality_bar": {
+            "historical-coding-validation": 885
+          },
+          "training_admissible": {
+            "False": 871,
+            "None": 14
+          },
+          "nine_point_qualified": {
+            "False": 885
+          },
+          "source_license": {
+            "MIT": 525,
+            "BSD-3-Clause": 209,
+            "Apache-2.0": 110,
+            "BSD-2-Clause": 41
+          }
+        }
+      },
+      "cyber": {
+        "rows": 1000,
+        "columns": [
+          "bundle_archive",
+          "bundle_sha256",
+          "docker_image",
+          "instruction",
+          "nine_point_qualified",
+          "pool",
+          "quality_bar",
+          "source_license",
+          "source_record_json",
+          "task_id",
+          "task_path",
+          "task_repo",
+          "task_revision",
+          "task_url",
+          "training_admissible",
+          "usage",
+          "validation_record_json"
+        ],
+        "missing": {
+          "bundle_archive": 0,
+          "bundle_sha256": 0,
+          "docker_image": 0,
+          "instruction": 0,
+          "nine_point_qualified": 0,
+          "pool": 0,
+          "quality_bar": 0,
+          "source_license": 0,
+          "source_record_json": 0,
+          "task_id": 0,
+          "task_path": 0,
+          "task_repo": 0,
+          "task_revision": 1000,
+          "task_url": 0,
+          "training_admissible": 1000,
+          "usage": 1000,
+          "validation_record_json": 0
+        },
+        "duplicate_task_ids": 0,
+        "distributions": {
+          "pool": {
+            "cyber_authorization": 1000
+          },
+          "quality_bar": {
+            "historical-openenv-authorization-controls": 1000
+          },
+          "training_admissible": {
+            "None": 1000
+          },
+          "nine_point_qualified": {
+            "False": 1000
+          },
+          "source_license": {
+            "Apache-2.0": 1000
+          }
+        }
+      },
+      "knowledge_work": {
+        "rows": 712,
+        "columns": [
+          "bundle_archive",
+          "bundle_sha256",
+          "docker_image",
+          "instruction",
+          "nine_point_qualified",
+          "pool",
+          "quality_bar",
+          "source_license",
+          "source_record_json",
+          "task_id",
+          "task_path",
+          "task_repo",
+          "task_revision",
+          "task_url",
+          "training_admissible",
+          "usage",
+          "validation_record_json"
+        ],
+        "missing": {
+          "bundle_archive": 712,
+          "bundle_sha256": 712,
+          "docker_image": 0,
+          "instruction": 0,
+          "nine_point_qualified": 0,
+          "pool": 0,
+          "quality_bar": 0,
+          "source_license": 0,
+          "source_record_json": 0,
+          "task_id": 0,
+          "task_path": 0,
+          "task_repo": 0,
+          "task_revision": 0,
+          "task_url": 0,
+          "training_admissible": 712,
+          "usage": 712,
+          "validation_record_json": 712
+        },
+        "duplicate_task_ids": 0,
+        "distributions": {
+          "pool": {
+            "knowledge_work": 502,
+            "business_automation": 210
+          },
+          "quality_bar": {
+            "nine-point": 502,
+            "three-test": 210
+          },
+          "training_admissible": {
+            "None": 712
+          },
+          "nine_point_qualified": {
+            "True": 502,
+            "False": 210
+          },
+          "source_license": {
+            "CC-BY-4.0 (KL3M Data Project, ALEA Institute); the filings are public records; original task material": 8,
+            "FDIC BankFind data: US Government work, public domain (https://www.fdic.gov/about/website-policies); SEC filing text: CC-BY-4.0 (KL3M Data Project, ALEA Institute); the filings are public records": 2,
+            "MIT": 147,
+            "U.S. Government works (BLS, Census Bureau), public domain. Original task adaptation.": 34,
+            "CC-BY-4.0 (KL3M Data Project, ALEA Institute); the filings are public records": 5,
+            "CC-BY-4.0": 431,
+            "Apache-2.0": 24,
+            "SEC filings (public records) via the CC0 Hub compilation; original task adaptation": 9,
+            "public domain, US Government works (Census Bureau: https://www.census.gov/about/policies/open-gov/open-data.html; BEA: https://www.bea.gov/open-data; BLS: https://www.bls.gov/opub/copyright-information.htm)": 4,
+            "CC-BY-SA-4.0": 45,
+            "public domain, US Government work (FTA National Transit Database, https://www.transit.dot.gov/ntd)": 3
+          }
+        }
+      },
+      "hard": {
+        "rows": 2326,
+        "columns": [
+          "bundle_archive",
+          "bundle_sha256",
+          "docker_image",
+          "instruction",
+          "nine_point_qualified",
+          "pool",
+          "quality_bar",
+          "source_license",
+          "source_record_json",
+          "task_id",
+          "task_path",
+          "task_repo",
+          "task_revision",
+          "task_url",
+          "training_admissible",
+          "usage",
+          "validation_record_json"
+        ],
+        "missing": {
+          "bundle_archive": 2326,
+          "bundle_sha256": 2326,
+          "docker_image": 0,
+          "instruction": 0,
+          "nine_point_qualified": 0,
+          "pool": 0,
+          "quality_bar": 0,
+          "source_license": 0,
+          "source_record_json": 0,
+          "task_id": 0,
+          "task_path": 0,
+          "task_repo": 0,
+          "task_revision": 2326,
+          "task_url": 0,
+          "training_admissible": 1166,
+          "usage": 2083,
+          "validation_record_json": 0
+        },
+        "duplicate_task_ids": 0,
+        "distributions": {
+          "pool": {
+            "smoldataenvs": 54,
+            "dev_panel_100": 100,
+            "traj2envs_rl": 9,
+            "mimo_cyber": 548,
+            "seta_env": 256,
+            "frontier_synth": 187,
+            "mimo_terminal": 32,
+            "mimo_code": 473,
+            "termgrade": 181,
+            "tmax_13k": 486
+          },
+          "quality_bar": {
+            "six-control-gate2": 2226,
+            "held-out-dev-panel": 100
+          },
+          "training_admissible": {
+            "None": 1166,
+            "False": 243,
+            "True": 917
+          },
+          "nine_point_qualified": {
+            "False": 2326
+          },
+          "source_license": {
+            "MIT": 93,
+            "Apache-2.0": 1747,
+            "ODC-By-1.0": 486
+          }
+        }
+      }
+    }
+  }
+}

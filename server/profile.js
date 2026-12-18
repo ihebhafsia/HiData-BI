@@ -1,3 +1,4 @@
+import {assess} from './quality.js';
 const limits={bytes:5*1024*1024,rows:50000,columns:100,cells:500000};
 
 function checkSize(rows,columns){
@@ -36,11 +37,12 @@ function profile(rows){
     }
   }
   if(!keys.size)throw Error('No columns found.');
-  const columns=[...keys].map(name=>({name,missing:0,values:new Map(),types:new Set(),min:Infinity,max:-Infinity}));
-  const unique=new Set(),preview=[];
-  for(const row of rows){
+  const columns=[...keys].map(name=>({name,series:[],missing:0,values:new Map(),types:new Set(),min:Infinity,max:-Infinity}));
+  const unique=new Map(),duplicateRows=[],preview=[];
+  for(const [index,row] of rows.entries()){
     const cells=columns.map(c=>{
       const v=normalize(Object.hasOwn(row,c.name)?row[c.name]:null);
+      c.series.push(v);
       if(v===null){c.missing++;return null}
       c.values.set(v,(c.values.get(v)||0)+1);
       const type=kind(v);
@@ -51,7 +53,9 @@ function profile(rows){
       }
       return v;
     });
-    unique.add(JSON.stringify(cells));
+    const fingerprint=JSON.stringify(cells);
+    if(unique.has(fingerprint))duplicateRows.push([index,unique.get(fingerprint)]);
+    else unique.set(fingerprint,index);
     if(preview.length<8)preview.push(cells.map(v=>typeof v==='string'&&v.length>160?v.slice(0,160)+'…':v));
   }
   const fields=columns.map(({name,values,types,missing,min,max})=>{
@@ -61,6 +65,7 @@ function profile(rows){
   });
   const missing=fields.reduce((n,f)=>n+f.missing,0);
   const cells=rows.length*fields.length;
-  return {rows:rows.length,fields,missing,cells,duplicates:rows.length-unique.size,preview};
+  const quality=assess(columns,rows.length,duplicateRows,kind);
+  return {rows:rows.length,fields,missing,cells,duplicates:duplicateRows.length,preview,quality};
 }
 export {limits,checkSize,profile};

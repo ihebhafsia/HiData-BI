@@ -35,3 +35,24 @@ test('PostgreSQL round trip and idempotent publish',{skip:!process.env.TEST_DATA
     assert.equal((await pool.query('SELECT count(*) FROM public.hidata_reports')).rows[0].count,'1');
   }finally{await pool.end()}
 });
+
+test('API reads published PostgreSQL data and follows a new revision',{skip:!process.env.TEST_DATABASE_URL},async()=>{
+  const old=process.env.DATABASE_URL;
+  const pool=await connect(process.env.TEST_DATABASE_URL);
+  const updated=JSON.parse(JSON.stringify(report).replaceAll(report.overview.revision,'a'.repeat(40)));
+  try{
+    process.env.DATABASE_URL=process.env.TEST_DATABASE_URL;
+    const headers={};
+    const response={setHeader(k,v){headers[k]=v},end(body){return body}};
+    for(const candidate of [report,updated]){
+      await publish(pool,candidate);
+      const data=JSON.parse(await handler({method:'GET'},response));
+      assert.equal(headers['X-HiData-Source'],'postgresql');
+      assert.deepEqual(data,{source:'postgresql',report:candidate});
+    }
+  }finally{
+    if(old)process.env.DATABASE_URL=old;
+    else delete process.env.DATABASE_URL;
+    await pool.end();
+  }
+});

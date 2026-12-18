@@ -1,3 +1,4 @@
+import {qualityPanel} from './quality.js';
 import {icon} from './icons.js';
 // Files and profiles live only in this tab. No raw values go to the report API.
 function createAnalyzer({safe,fmt,pct,section,download,getReport}){
@@ -18,7 +19,7 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
         <small>${icon('shield')} Files stay on this device</small>
       </section>
       <div class="pair">
-        ${section('What you’ll see','<p>Find missing values, repeated rows and mixed data types. Explore frequent values in any column and export a summary.</p>')}
+        ${section('What you’ll see','<p>Get a quality score and inspect the rows behind missing values, duplicates, type conflicts and numeric outliers. Export the results as JSON.</p>')}
         ${section('File requirements','<p>Use a CSV with unique headers, a JSON array of flat objects or a flat Parquet table. Limit files to 50,000 rows, 100 columns and 500,000 cells.</p>')}
       </div>`;
     const {fields,rows,missing,duplicates,cells,preview}=result;
@@ -40,6 +41,7 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
     return `${controls}<div class="filebar"><b>${icon('table')}${safe(name)}</b>
       ${action('choose','New file','upload')}${action('save','Summary JSON','download','primary')}${action('reset','Clear','close')}</div>
       <div class="metrics">${stats.map(([key,value,glyph,color])=>`<article class="card metric ${color}"><h2>${icon(glyph)}${key}</h2><strong>${value}</strong></article>`).join('')}</div>
+      ${qualityPanel(result,{safe,fmt})}
       <div class="pair">${section('Frequent values',`<select id="field" aria-label="Profile column">${fields.map((c,i)=>`<option value="${i}" ${selected===i?'selected':''}>${safe(c.name)}</option>`).join('')}</select><div id="frequencies">${frequencies()}</div>`)}
       ${section(icon('spark')+'Quality findings',findings.map(([title,desc])=>`<div class="finding"><b>${title}</b><p>${desc}</p></div>`).join(''))}</div>
       ${section('Column profile',fieldTable)}${section('Data preview',`<p>First ${preview.length} rows. Long text is truncated here.</p>`+sample)}`;
@@ -90,6 +92,12 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
     }
   });
   root.addEventListener('click',e=>{
+    const rule=e.target.closest('[data-rule]');
+    if(rule){
+      root.querySelectorAll('[data-rule]').forEach(tab=>tab.setAttribute('aria-pressed',tab===rule));
+      root.querySelectorAll('[data-review]').forEach(panel=>panel.hidden=panel.dataset.review!==rule.dataset.rule);
+      return;
+    }
     switch(e.target.closest('[data-file]')?.dataset.file){
       case 'choose':document.getElementById('localFile').click();break;
       case 'reset':dispose();repaint();break;
@@ -99,8 +107,9 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport}){
       }
       case 'save':{
         // Omit both the data preview and the top cell values from the export.
-        const {preview,fields,...counts}=result;
-        const summary={...counts,fields:fields.map(({top,...stats})=>stats)};
+        const {rows,missing,cells,duplicates,fields,quality:{score,passed,checks,numeric}}=result;
+        const summary={rows,missing,cells,duplicates,fields:fields.map(({top,...stats})=>stats),
+          quality:{score,passed,checks,numeric:numeric.map(({column,...band})=>({field:fields[column].name,...band}))}};
         download('column-profile.json',JSON.stringify(summary,null,2),'application/json');
       }
     }

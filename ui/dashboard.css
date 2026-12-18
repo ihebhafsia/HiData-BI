@@ -307,3 +307,27 @@ nav a[href="#analyze"]:not([aria-current=page]){color:var(--gold)}
 @media(max-width:385px){
  .tools .primary span,.filebar button svg{display:none}
 }
+.quality-panel{background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 4%,transparent),transparent 42%),var(--card)}
+.score-grid,.review-tabs{display:grid;gap:12px}
+.score-grid{grid-template-columns:minmax(240px,1fr) minmax(0,1.5fr);align-items:center;margin-bottom:22px}
+.score-block{display:flex;align-items:center;gap:16px}
+.score-block b{font-weight:580;color:var(--ink)}
+.score-block p{font-size:12px;margin:3px 0;max-width:200px}
+.score-dial{width:92px;height:92px;flex:none;position:relative;isolation:isolate;display:grid;place-content:center;text-align:center;border-radius:50%;background:conic-gradient(currentColor var(--rate),var(--track) 0)}
+.score-dial::before{content:'';position:absolute;inset:6px;background:var(--card);border-radius:50%;z-index:-1}
+.score-dial strong{font-size:22px;font-weight:620;letter-spacing:-.04em;line-height:1.2}
+.review-tabs{grid-template-columns:repeat(4,1fr);gap:8px}
+.review-tabs button{text-align:left;padding:12px;color:var(--soft);background:var(--side);border:1px solid var(--line);border-radius:11px;font-size:12px;line-height:1.35}
+.review-tabs button:hover{border-color:var(--muted)}
+.review-tabs button[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--card))}
+.review-tabs b{display:block;font-size:21px;margin-top:6px;font-weight:600}
+.reviewRows{max-height:290px}
+.reviewRows th{position:sticky;top:0;background:var(--sub);z-index:1}
+.reviewRows td{max-width:250px}
+.reviewRows td:nth-child(3){font-variant-numeric:tabular-nums}
+.quality-panel summary{cursor:pointer;font-size:13px;color:var(--soft);font-weight:530;width:fit-content}
+.quality-panel details p{overflow-wrap:anywhere}
+.quality-panel details{padding:10px 0 0}
+.quality-panel .method{margin-top:14px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:1170px){.review-tabs{grid-template-columns:1fr 1fr}.review-tabs button{display:flex;align-items:center;justify-content:space-between;gap:6px}.review-tabs b{margin:0;font-size:17px}}
+@media(max-width:740px){.score-grid{grid-template-columns:1fr;gap:18px}.score-dial{width:83px;height:83px}.score-dial strong{font-size:20px}.review-tabs button{font-size:11px;padding:11px 8px}.reviewRows td,.reviewRows th{font-size:12px;padding:10px 6px}.reviewRows th{white-space:normal}}

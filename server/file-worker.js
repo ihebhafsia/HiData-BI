@@ -1,9 +1,19 @@
 import {analyze} from './read-file.js';
 import {answerFile} from '../ui/questions.js';
+import {chartOptions,aggregate} from './charts.js';
 
 // Keep the normalized columns inside the file's worker until the user clears it.
-let profile,columns;
+let profile,columns,options;
+self.onmessageerror=()=>self.postMessage({error:'Unable to read this file.'});
+function charts(settings){
+  try{return aggregate(profile,columns,options,settings)}
+  catch{return null}
+}
 self.onmessage=async ({data})=>{
+  if(data.chartRequest){
+    self.postMessage({chartRequest:data.chartRequest,charts:charts(data.settings)});
+    return;
+  }
   if(data.question){
     try{
       const answer=answerFile(data.question,profile,columns,data.context);
@@ -15,6 +25,7 @@ self.onmessage=async ({data})=>{
   }
   try{
     profile=await analyze(data,series=>{columns=series});
-    self.postMessage({profile});
+    options=chartOptions(profile,columns);
+    self.postMessage({profile,options,charts:charts(options.defaults)});
   }catch(e){self.postMessage({error:e.message})}
 };

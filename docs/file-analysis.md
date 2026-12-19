@@ -29,3 +29,13 @@ The score is 100 times the fraction of rows passing all three structural checks.
 Outliers do not reduce the score. For numeric columns with at least eight populated values, the analyzer interpolates quartiles at fractional zero-based ranks (n − 1) × p. A value is flagged when it falls strictly outside Q1 − 1.5 × IQR to Q3 + 1.5 × IQR, where IQR is Q3 − Q1. Columns with zero spread between quartiles are skipped. Identifiers and naturally skewed measurements may produce valid unusual values.
 
 Each check lists up to 100 examples locally. Row numbers count parsed records starting at 1, excluding headers and skipped blank lines. The summary export includes aggregate counts and numeric bounds. It excludes example rows, top values and previews.
+
+## Interactive charts
+
+Charts open first. Pick a numeric field and a total or average, or switch to row count. Missing measures are skipped. Averages use all included measurements. The donut uses row counts for averages, negative values or a zero total. It combines small categories into Other when there are more than five. Select a legend entry or ranked bar to filter all charts. Filters on different fields combine. Remove a filter with its close button.
+
+The trend and calendar use ISO dates (YYYY-MM-DD). Empty months appear as gaps, and undated records stay in the overall total. Long spans use yearly or multi-year groups. Tap the plot or use the arrow keys to inspect a point. Without a multi-month trend, a numeric field gets a histogram of row counts.
+
+If a complete binary column named is_aggregate or ending in _is_aggregate contains both detail and aggregate flags, charts start on detail rows. Change the row selection to review aggregates or all rows. Adding detail and aggregate rows can count the same amounts twice. Chart filters only apply to Charts. Quality, Data, Ask HiData and the JSON summary use the full file.
+
+Data includes a preview of the first eight rows. On small screens, select a record and expand a column name to inspect its statistics.

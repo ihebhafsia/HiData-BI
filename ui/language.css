@@ -1,0 +1,85 @@
+/* Use a native picker so the language choice remains accessible on phones. */
+.language{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);height:36px;min-width:60px;padding-inline:8px;background:var(--card);border:1px solid var(--track);border-radius:10px;cursor:pointer;font-weight:600;font-size:13px}
+.language .ico{width:17px}
+.language:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.language:hover{border-color:var(--muted)}
+.language select{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;font-size:16px}
+header .search{min-width:0;flex-shrink:2}
+header .crumb{min-width:0}
+.crumb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a{line-height:1.4}
+.tools,.filters{flex-wrap:wrap}
+.tools .primary,.tools .control,.drop .filters>*{white-space:nowrap}
+.drop .filters{justify-content:center}
+:lang(fr) .metric h2{line-height:1.25}
+:lang(fr) .ask-tools{flex-wrap:wrap}
+html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
+[dir=rtl] :is(h1,h2,button,select,input,.metric strong,.viz-total strong,.ask-intro h2,.ask-tools,.viz-read){letter-spacing:normal}
+[dir=rtl] aside{inset:0 0 0 auto;border-left:1px solid var(--line);border-right:none}
+[dir=rtl] .brand,[dir=rtl] :is(pre,code,kbd,.revision,.meter,.viz-plot,.viz-matrix,.viz-key,.viz-mode,.viz-rank button>div,.plot,.flow,.score-dial,.file-name b){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .file-name b{text-align:right;unicode-bidi:plaintext}
+[dir=rtl] .art{transform:scaleX(-1);right:18%;left:calc(-1 * var(--pad))}
+[dir=rtl] .crumb{border:0;border-right:1px solid var(--line);margin:0 6px 0 0;padding:0 20px 0 0}
+[dir=rtl] .revision{border:0;border-right:1px solid var(--track);margin:0 5px 0 0;padding:0 13px 0 0}
+[dir=rtl] :is(.ask-shortcut,.resources a svg:last-child,.ask-starters svg:last-child,kbd){margin-left:0;margin-right:auto}
+[dir=rtl] header .search{margin:0 4px 0 0}
+[dir=rtl] :is(.heading h2,.ask-tools a){margin-right:0;margin-left:auto}
+[dir=rtl] .meter{left:7%;right:auto}
+[dir=rtl] :is(.legend button,.review-tabs button,.ask-starters button,.viz-rank button,.viz-list>*,.viz-reset,td,th,.options>*){text-align:start}
+[dir=rtl] :is(.legend b,.coverage b,.coverage small,.record-stack dd,.viz-read b,.viz-list b,.viz-rank b){text-align:end}
+[dir=rtl] .legend b{padding:0 17px 0 0}
+[dir=rtl] .record-stack dt{padding:11px 0 11px 8px}
+[dir=rtl] .field-stack summary small{float:left}
+[dir=rtl] :is(.more,.ask-input button,footer a) svg:last-child,[dir=rtl] .ask-starters button>svg:last-child,[dir=rtl] [data-icon=right]{transform:scaleX(-1)}
+[dir=rtl] .online{margin:0 0 0 6px}
+[dir=rtl] .viz-title select,[dir=rtl] .viz-tools select{padding:0 10px 0 5px}
+[dir=rtl] .question{unicode-bidi:plaintext}
+[dir=rtl] .ask-input input{unicode-bidi:plaintext}
+@media(min-width:901px){[dir=rtl] body:not(.collapsed) main{margin-left:0;margin-right:var(--rail)}}
+@media(max-width:1160px){
+ .ask-shortcut>span:last-child{display:none}
+ header .search{width:145px}
+}
+@media(max-width:1050px){
+ header .search{width:34px;background:none;border:none}
+ header .search :is(kbd,span:nth-child(2)){display:none}
+}
+@media(max-width:740px){
+ [dir=rtl] .ask-tools :is(.control,.icon){margin-left:0;margin-right:auto}
+ [dir=rtl] .reply .spark{float:right;margin:0 0 0 8px}
+ [dir=rtl] .legend b{padding:0}
+ .tools{gap:7px}
+ .tools .primary,.tools .control{flex:1 1 auto;justify-content:center}
+ .tools #splitWrap{max-width:100%}
+ html:lang(fr) .tools #splitWrap{flex-basis:100%}
+ .filters input{min-width:0}
+ .drop .filters>*{flex:1 1 auto}
+ .file-actions .control{padding:0 8px}
+ .language{min-width:51px;height:34px;padding-inline:5px;gap:4px}
+ .language .ico{width:15px}
+ .ask-tools{flex-wrap:wrap}
+}
+@media(max-width:470px){
+ header [data-action=info]{display:none}
+ .ask-shortcut{padding:6px}
+ header .search{margin-inline:0!important}
+ header .brand.mobile{font-size:17px}
+ header .brand img{margin-right:5px;width:22px}
+ .file-actions{gap:3px}
+ html:lang(fr) .file-actions a,html:lang(fr) .file-actions button{font-size:12px}
+ html:lang(fr) .file-actions .control svg{display:none}
+ html:lang(fr) .file-tabs button{font-size:12px}
+ html:lang(fr) .heading{flex-wrap:wrap}
+}
+@media(max-width:375px){
+ header .ask-shortcut{display:none}
+ .language{min-width:45px;margin-inline-start:auto}
+ .file-tabs svg{display:none}
+ .file-actions .control{font-size:12px;padding-inline:4px}
+ .file-actions .control svg{display:none}
+}
+@media(max-width:345px){
+ .brand.mobile img{display:none}
+ .file-actions{flex-wrap:wrap}
+ .drop .filters>*{width:100%}
+}

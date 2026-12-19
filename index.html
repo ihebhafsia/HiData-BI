@@ -9,46 +9,62 @@
 <link rel="preload" href="ui/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ui/dashboard.css">
 <link rel="stylesheet" href="ui/visuals.css">
-<script>try {document.documentElement.classList.toggle('light',localStorage.getItem('hidata-theme')==='light')} catch {}</script>
+<link rel="stylesheet" href="ui/language.css">
+<script>try {
+const lang=localStorage.getItem('hidata-language');
+if(['en','fr','ar'].includes(lang)){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+}
+document.documentElement.classList.toggle('light',localStorage.getItem('hidata-theme')==='light')} catch {}</script>
 <script type="module" src="ui/dashboard.js"></script>
 </head>
 <body>
-<a href="#content" class="skip">Skip to report</a>
-<aside id="side" aria-label="Workspace">
+<a href="#content" class="skip"><span data-i18n="Skip to report">Skip to report</span></a>
+<aside id="side" data-label="Workspace" aria-label="Workspace">
   <div class="brand"><img src="ui/mark.svg" alt="" width="32" height="32">HiData<span>BI</span>
-    <button class="icon mobile" data-action="nav" aria-label="Close navigation" data-icon="close"></button>
+    <button class="icon mobile" data-action="nav" data-label="Close navigation" aria-label="Close navigation" data-icon="close"></button>
   </div>
-  <nav id="nav" aria-label="Main"></nav>
+  <nav id="nav" data-label="Main" aria-label="Main"></nav>
   <div class="spacer"></div>
-  <a class="source" href="#method"><span data-icon="database"></span><span>UltraTerminal<small><i class="online"></i>Published snapshot</small></span><span data-icon="right"></span></a>
-  <a class="git" href="https://github.com/ihebhafsia/HiData-BI" rel="noopener" target="_blank"><span data-icon="github"></span>GitHub repository<span data-icon="external"></span></a>
+  <a class="source" href="#method"><span data-icon="database"></span><span>UltraTerminal<small><i class="online"></i><span id="source-status" data-i18n="Published snapshot">Published snapshot</span></small></span><span data-icon="right"></span></a>
+  <a class="git" href="https://github.com/ihebhafsia/HiData-BI" rel="noopener" target="_blank"><span data-icon="github"></span><span data-i18n="GitHub repository">GitHub repository</span><span data-icon="external"></span></a>
 </aside>
-<button class="scrim" data-action="nav" aria-label="Dismiss navigation" tabindex="-1"></button>
+<button class="scrim" data-action="nav" data-label="Dismiss navigation" aria-label="Dismiss navigation" tabindex="-1"></button>
 <main>
   <header>
-    <button class="icon" data-action="nav" aria-label="Toggle navigation" aria-controls="side" data-icon="panel"></button>
-    <div class="crumb"><span>Workspace</span><span data-icon="right"></span><b id="pageName">Overview</b></div>
+    <button class="icon" data-action="nav" data-label="Toggle navigation" aria-label="Toggle navigation" aria-controls="side" data-icon="panel"></button>
+    <div class="crumb"><span><span data-i18n="Workspace">Workspace</span></span><span data-icon="right"></span><b id="pageName">Overview</b></div>
     <a class="mobile brand" href="#overview"><img src="ui/mark.svg" alt="" width="25" height="25">HiData<span>BI</span></a>
-    <a class="ask-shortcut" href="#analyst" aria-label="Ask HiData"><span data-icon="spark"></span><span>Ask HiData</span></a>
-    <button class="search" data-action="search" aria-label="Search dashboard"><span data-icon="search"></span><span>Search</span><kbd>⌘ K</kbd></button>
+    <a class="ask-shortcut" href="#analyst" data-label="Ask HiData" aria-label="Ask HiData"><span data-icon="spark"></span><span><span data-i18n="Ask HiData">Ask HiData</span></span></a>
+    <label class="language">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span id="lang-code" aria-hidden="true">EN</span>
+      <select id="language" data-label="Language" aria-label="Language" dir="ltr">
+        <option lang="en" value="en">English</option>
+        <option lang="fr" value="fr">Français</option>
+        <option lang="ar" dir="rtl" value="ar">العربية</option>
+      </select>
+    </label>
+    <button class="search" data-action="search" data-label="Search dashboard" aria-label="Search dashboard"><span data-icon="search"></span><span><span data-i18n="Search">Search</span></span><kbd>⌘ K</kbd></button>
     <button class="icon" data-action="theme" id="theme" aria-label="Switch theme"></button>
-    <button class="icon" data-action="info" aria-label="About this dashboard" data-icon="help"></button>
+    <button class="icon" data-action="info" data-label="About this dashboard" aria-label="About this dashboard" data-icon="help"></button>
   </header>
   <div id="content" tabindex="-1">
     <div class="hero">
       <div class="art"><canvas aria-hidden="true"></canvas></div>
       <div class="eyebrow" id="reportLabel"><span data-icon="database"></span> UltraTerminal <span class="revision" id="rev"></span></div>
-      <div class="eyebrow" id="privateLabel" hidden><span data-icon="shield"></span> Private analysis</div>
+      <div class="eyebrow" id="privateLabel" hidden><span data-icon="shield"></span> <span data-i18n="Private analysis">Private analysis</span></div>
       <h1>Dataset overview</h1>
       <div class="tools" hidden>
-        <label class="control" id="splitWrap"><span data-icon="layers"></span><select id="split" aria-label="Dataset split"><option value="">All splits</option></select><span data-icon="down"></span></label>
-        <a class="primary" href="#analyze"><span data-icon="upload"></span>Analyze file</a>
-        <button class="control" data-action="export"><span data-icon="download"></span>Export</button>
+        <label class="control" id="splitWrap"><span data-icon="layers"></span><select id="split" data-label="Dataset split" aria-label="Dataset split"><option value="" data-i18n="All splits">All splits</option></select><span data-icon="down"></span></label>
+        <a class="primary" href="#analyze"><span data-icon="upload"></span><span data-i18n="Analyze file">Analyze file</span></a>
+        <button class="control" data-action="export"><span data-icon="download"></span><span data-i18n="Export">Export</span></button>
       </div>
     </div>
-    <div id="view"><p role="status">Loading UltraTerminal…</p></div>
-    <footer>Eligibility reflects source metadata. Review permissions before training. <a href="#method">Methodology <span data-icon="arrow"></span></a></footer>
-    <footer id="privacy" hidden>Files are processed locally. Clear the profile or refresh to discard the results.</footer>
+    <div id="view"><p data-i18n="Loading UltraTerminal…" role="status">Loading UltraTerminal…</p></div>
+    <footer><span data-i18n="Eligibility reflects source metadata. Review permissions before training.">Eligibility reflects source metadata. Review permissions before training.</span> <a href="#method"><span data-i18n="Methodology">Methodology</span> <span data-icon="arrow"></span></a></footer>
+    <footer id="privacy" hidden><span data-i18n="Files are processed locally. Clear the profile or refresh to discard the results.">Files are processed locally. Clear the profile or refresh to discard the results.</span></footer>
   </div>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>

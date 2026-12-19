@@ -275,7 +275,7 @@ dialog input,.options>*{width:100%}
  .tools .control[data-text="Knowledge work"]>span:first-child{display:none}
 }
 @media(max-width:370px){
- .tools .primary span:last-child,.tools .control[data-text="Knowledge work"]>span{display:none}
+ .tools .primary [data-icon],.tools .control[data-text="Knowledge work"]>span{display:none}
 }
 @media(hover:none){.column:hover:not(:focus-visible) .tooltip{display:none}}
 nav a[href="#analyze"]:not([aria-current=page]){color:var(--gold)}
@@ -301,11 +301,11 @@ nav a[href="#analyze"]:not([aria-current=page]){color:var(--gold)}
  .filebar button{font-size:11px;padding-inline:8px}
  .tools{gap:6px}
  .tools :is(.control,.primary){padding:0 8px;gap:5px}
- .tools [data-action=export] span,.tools #splitWrap span:first-child{display:none}
+ .tools [data-action=export] [data-icon],.tools #splitWrap span:first-child{display:none}
  .tools #splitWrap[data-text="Knowledge work"]{font-size:11px}
 }
 @media(max-width:385px){
- .tools .primary span,.filebar button svg{display:none}
+ .tools .primary [data-icon],.filebar button svg{display:none}
 }
 .quality-panel{background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 4%,transparent),transparent 42%),var(--card)}
 .score-grid,.review-tabs{display:grid;gap:12px}

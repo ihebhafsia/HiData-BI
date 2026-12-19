@@ -1,3 +1,4 @@
+import {t,locale,language,decimal} from './i18n.js';
 import {icon} from './icons.js';
 import {answerReport} from './questions.js';
 function createAnalyst({getReport,safe,download}){
@@ -6,7 +7,7 @@ function createAnalyst({getReport,safe,download}){
   const sessions={report:session(),file:session()};
   let active='report',file=null;
   const source=()=>active==='file'?file.name:'UltraTerminal';
-  const format=(n,percent)=>percent?n.toFixed(2)+'%':n.toLocaleString('en-US',{maximumSignificantDigits:8});
+  const format=(n,percent)=>percent?decimal(n,2)+'%':n.toLocaleString(locale,{maximumSignificantDigits:8});
 
   function setFile(next){
     file=next;
@@ -16,20 +17,20 @@ function createAnalyst({getReport,safe,download}){
   }
   function prompts(){
     if(active==='report')return [
-      'Which split has the most unknown tasks?',
-      'Compare eligibility rates by split',
-      'Which fields have missing values?',
-      'What should I prioritize?'
+      t("Which split has the most unknown tasks?"),
+      t("Compare eligibility rates by split"),
+      t("Which fields have missing values?"),
+      t("What should I prioritize?")
     ];
     const fields=file.profile.fields;
-    const numeric=fields.find(f=>f.type==='Number');
+    const numeric=fields.find(f=>f.type==='Number'&&!/is_aggregate$/i.test(f.name));
     const group=fields.find(f=>f.type==='Text'&&f.distinct<=100);
     const quote=f=>'"'+f.name+'"';
     return [
-      'What is my data quality score?',
-      'Which columns have missing values?',
-      numeric?'What is the average of '+quote(numeric)+'?':'How many rows are repeated?',
-      numeric&&group?'Sum of '+quote(numeric)+' by '+quote(group):numeric?'Show numeric outliers':'Most common values in '+quote(group||fields[0])
+      t("What is my data quality score?"),
+      t("Which columns have missing values?"),
+      numeric?t("What is the average of {0}?",quote(numeric)):t("How many rows are repeated?"),
+      numeric&&group?t("Sum of {0} by {1}",quote(numeric),quote(group)):numeric?t("Show numeric outliers"):t("Most common values in {0}",quote(group||fields[0]))
     ];
   }
   function bars(answer){
@@ -40,14 +41,14 @@ function createAnalyst({getReport,safe,download}){
       <div class="track ${n<0?'coral':'gold'}"><i style="width:${max?100*Math.abs(n)/max:0}%"></i></div></div>`).join('')}</div>`;
   }
   function entry({question,answer}){
-    return `<article class="exchange"><div class="question">${safe(question)}</div>
+    return `<article class="exchange"><div class="question" dir="auto">${safe(question)}</div>
       <div class="reply"><span class="spark">${icon('spark')}</span>
       <div><h2>${safe(answer.title)}</h2><p>${safe(answer.detail)}</p>${bars(answer)}
       <small>${icon(answer.unsupported?'help':'database')}${safe(source())} · ${safe(answer.method)}</small></div></div></article>`;
   }
   function render(){
     const report=getReport();
-    if(!file&&!report)return '<section class="card">Open a local dataset to start. <a class="more" href="#analyze">Analyze file</a></section>';
+    if(!file&&!report)return `<section class="card">${t("Open a local dataset to start.")} <a class="more" href="#analyze">${t("Analyze file")}</a></section>`;
     const {history,busy}=sessions[active];
     const local=active==='file';
     const fields=local?file.profile.fields.map(f=>f.name):['Hard','Cyber','Coding','Knowledge work'];
@@ -55,33 +56,33 @@ function createAnalyst({getReport,safe,download}){
     const buttons=examples.map((q,i)=>`<button type="button" data-prompt="${i}" ${busy?'disabled':''}>${icon(['spark','ring','table','layers'][i])}<span>${safe(q)}</span>${icon('arrow')}</button>`).join('');
     return `<section class="card ask-card">
       <div class="ask-tools">
-        <label>${icon('database')}<select aria-label="Question dataset" id="askSource">
+        <label>${icon('database')}<select aria-label="${t("Question dataset")}" id="askSource">
           ${report?`<option value="report" ${local?'':'selected'}>UltraTerminal</option>`:''}
           ${file?`<option value="file" ${local?'selected':''}>${safe(file.name)}</option>`:''}
         </select></label>
-        <a href="#analyze" class="more">${icon(local?'table':'upload')}${local?'File profile':'Analyze file'}</a>
-        ${history.length?`<button type="button" class="icon" title="Save conversation" aria-label="Save conversation" data-chat="save">${icon('download')}</button>
-        <button type="button" class="control" data-chat="clear">New chat</button>`:''}
+        <a href="#analyze" class="more">${icon(local?'table':'upload')}${local?t("File profile"):t("Analyze file")}</a>
+        ${history.length?`<button type="button" class="icon" title="${t("Save conversation")}" aria-label="${t("Save conversation")}" data-chat="save">${icon('download')}</button>
+        <button type="button" class="control" data-chat="clear">${t("New chat")}</button>`:''}
       </div>
-      <div class="ask-log" role="log" tabindex="0" aria-label="Question history">
+      <div class="ask-log" role="log" tabindex="0" aria-label="${t("Question history")}">
         ${history.length?history.map(entry).join(''):`<div class="ask-intro">
           <span class="spark">${icon('spark')}</span>
-          <h2>What would you like to explore?</h2>
-          <p>${local?`${file.profile.rows.toLocaleString('en-US')} rows · ${fields.length} columns`:`${report.overview.tasks.toLocaleString('en-US')} tasks · ${report.splits.length} splits`} · ${safe(source())}</p>
+          <h2>${t("What would you like to explore?")}</h2>
+          <p>${local?`${t("{0} rows · {1} columns",file.profile.rows.toLocaleString(locale),fields.length)}`:`${t("{0} tasks · {1} splits",report.overview.tasks.toLocaleString(locale),report.splits.length)}`} · ${safe(source())}</p>
           <div class="ask-starters">${buttons}</div>
         </div>`}
-        ${busy?'<p role="status">Calculating…</p>':''}
+        ${busy?`<p role="status">${t("Calculating…")}</p>`:''}
       </div>
-      <details class="ask-guide"><summary>${local?'Columns and examples':'Splits and examples'}</summary>
+      <details class="ask-guide"><summary>${local?t("Columns and examples"):t("Splits and examples")}</summary>
         <p>${safe(fields.join(' · '))}</p>
-        <p>${local?'Use double quotes around column names. Ask for a sum, average, median, minimum, maximum, distinct count, common values or a breakdown by category.':'Ask about training status, splits, licenses, qualification or field coverage. This report covers one dataset revision.'}</p>
+        <p>${local?t("Use double quotes around column names. Ask for a sum, average, median, minimum, maximum, distinct count, common values or a breakdown by category."):t("Ask about training status, splits, licenses, qualification or field coverage. This report covers one dataset revision.")}</p>
         ${history.length?`<div class="ask-starters">${buttons}</div>`:''}
       </details>
       <form id="askForm" class="ask-input">
-        <input id="askText" aria-label="Your question" autocomplete="off" spellcheck="false" required maxlength="480" placeholder="${local?'Ask about your file…':'Ask about UltraTerminal…'}">
-        <button class="primary" aria-label="Send question" ${busy?'disabled':''}>${icon('arrow')}</button>
+        <input id="askText" dir="auto" aria-label="${t("Your question")}" autocomplete="off" spellcheck="false" required maxlength="480" placeholder="${local?t("Ask about your file…"):t("Ask about UltraTerminal…")}">
+        <button class="primary" aria-label="${t("Send question")}" ${busy?'disabled':''}>${icon('arrow')}</button>
       </form>
-      <small class="ask-notice">${icon('shield')} On-device analysis · Questions stay in this tab</small>
+      <small class="ask-notice">${icon('shield')} ${t("On-device analysis · Questions stay in this tab")}</small>
     </section>`;
   }
   function paint(){
@@ -99,10 +100,10 @@ function createAnalyst({getReport,safe,download}){
       if(key==='report')answer=answerReport(question,getReport(),session.context);
       else{
         paint();
-        answer=await file.ask(question,session.context);
+        answer=await file.ask(question,session.context,language);
       }
     }catch{
-      answer={title:'I couldn’t calculate that',detail:'Try a simpler question or reopen the file.',unsupported:true,method:'No result'};
+      answer={title:t("I couldn’t calculate that"),detail:t("Try a simpler question or reopen the file."),unsupported:true,method:t("No result")};
     }
     if(session!==sessions[key])return;
     session.busy=false;

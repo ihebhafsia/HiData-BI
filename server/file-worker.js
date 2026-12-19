@@ -1,3 +1,4 @@
+import {setLanguage} from '../ui/i18n.js';
 import {analyze} from './read-file.js';
 import {answerFile} from '../ui/questions.js';
 import {chartOptions,aggregate} from './charts.js';
@@ -15,6 +16,7 @@ self.onmessage=async ({data})=>{
     return;
   }
   if(data.question){
+    setLanguage(data.language);
     try{
       const answer=answerFile(data.question,profile,columns,data.context);
       self.postMessage({answer});

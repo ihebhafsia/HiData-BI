@@ -33,7 +33,7 @@ function aggregate(profile,columns,options,settings=options.defaults){
   function add(groups,key,value,row){
     let g=groups.get(key);
     if(!g){
-      g={label:key===null?'(Missing)':clean(key),row,count:0,total:0};
+      g={missing:key===null,label:key===null?'(Missing)':clean(key),row,count:0,total:0};
       groups.set(key,g);
     }
     g.count++;
@@ -57,14 +57,14 @@ function aggregate(profile,columns,options,settings=options.defaults){
   const shareCount=avg||negative||total===0;
   const valueOf=g=>avg?g.total/g.count:g.total;
   function ranked(groups,counts){
-    return [...groups.values()].map(g=>({label:g.label,row:g.row,value:counts?g.count:valueOf(g)}))
+    return [...groups.values()].map(g=>({missing:g.missing,label:g.label,row:g.row,value:counts?g.count:valueOf(g)}))
       .sort((a,b)=>b.value-a.value);
   }
   const ranking=ranked(byRank,false).slice(0,7);
   const slices=ranked(bySplit,shareCount);
   if(slices.length>5){
     const rest=slices.splice(4);
-    slices.push({label:`Other (${rest.length})`,value:rest.reduce((s,g)=>s+g.value,0),row:-1});
+    slices.push({other:rest.length,label:`Other (${rest.length})`,value:rest.reduce((s,g)=>s+g.value,0),row:-1});
   }
   const points=[...monthly].sort(([a],[b])=>a.localeCompare(b));
   const monthNumber=key=>Number(key.slice(0,4))*12+Number(key.slice(5))-1;

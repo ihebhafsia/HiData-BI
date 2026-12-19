@@ -66,7 +66,8 @@ function createVisuals({safe,fmt,pct,root,profile,options,charts,worker}){
   }
   function reading(){
     const p=points[index];
-    return `<span>${p.label}</span><b>${p.value===null?'No data':number(p.value)+(p.bin?' rows':'')}</b>`;
+    const unit=p.bin?(p.value===1?' row':' rows'):'';
+    return `<span>${p.label}</span><b>${p.value===null?'No data':number(p.value)+unit}</b>`;
   }
   function main(){
     const {used,matched,total,timeline,bins,dated,period}=charts;
@@ -86,7 +87,7 @@ function createVisuals({safe,fmt,pct,root,profile,options,charts,worker}){
       ${timed?`<div class="viz-mode">${[true,false].map(a=>`<button data-plot="${a}" aria-label="${a?'Area':'Column'} chart" aria-pressed="${a===area}">${plotIcon(a)}</button>`).join('')}</div>`:''}</div>
       <div class="viz-total"><strong>${number(total)}</strong>
       <span>${operation()}${settings.measure<0?'':' · '+metric()}</span></div>
-      <small>${fmt(used)} of ${fmt(profile.rows)} rows used${matched>used?` · ${fmt(matched-used)} missing values skipped`:''}</small>
+      <small>${fmt(used)} of ${fmt(profile.rows)} ${profile.rows===1?'row':'rows'} used${matched>used?` · ${fmt(matched-used)} missing ${matched-used===1?'value':'values'} skipped`:''}</small>
       ${points.length?`${plot(points,timed&&area,index)}
         <div class="viz-read" aria-live="polite">${reading()}</div>
         <div class="viz-caption"><span>${insight}</span>

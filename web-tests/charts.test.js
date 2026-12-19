@@ -53,6 +53,7 @@ test('rollup detection requires a complete binary flag',()=>{
   assert.equal(calc().total,40);
 });
 test('numeric histogram includes maximum and constant data and handles zeroes',()=>{
+  assert.match(dataset([{amount:763}]).render(),/>1 row</);
   for(const samples of [[0,0,0],[-23,2,3,45],[100],[1,2,3,4,5,6,7,8,9,10]]){
     const {calc,render}=dataset(samples.map(amount=>({amount})));
     const c=calc();

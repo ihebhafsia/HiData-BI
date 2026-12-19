@@ -28,7 +28,7 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport,setFile}){
     const {fields,rows,missing,duplicates,cells,preview}=result;
     const tabs=[['charts','Charts','chart'],['quality','Quality','shield'],['data','Data','table']];
     const file=`${controls}<div class="file-head">
-      <div class="file-name"><span>${icon('table')}</span><div><b title="${safe(name)}">${safe(name)}</b><small>${fmt(rows)} rows · ${fields.length} columns</small></div></div>
+      <div class="file-name"><span>${icon('table')}</span><div><b title="${safe(name)}">${safe(name)}</b><small>${fmt(rows)} ${rows===1?'row':'rows'} · ${fields.length} ${fields.length===1?'column':'columns'}</small></div></div>
       <div class="file-actions"><a href="#analyst" class="control">${icon('spark')}Ask HiData</a>
       ${action('choose','New file','upload')}
       <button class="icon" title="Download summary JSON" aria-label="Download summary JSON" data-file="save">${icon('download')}</button>
@@ -60,7 +60,7 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport,setFile}){
       ${preview.map(row=>`<tr>${row.map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <div class="record-stack"><select aria-label="Preview row" id="record">${preview.map((_,i)=>`<option value="${i}" ${record===i?'selected':''}>Row ${i+1} of ${preview.length}</option>`).join('')}</select>
       <dl>${fields.map((f,i)=>`<dt>${safe(nameOf(f.name))}</dt><dd>${cell(preview[record][i])}</dd>`).join('')}</dl></div>`;
-    return file+section('Data preview',`<p>First ${preview.length} rows of the full file. Long text is truncated.</p>`+sample)+
+    return file+section('Data preview',`<p>${preview.length===1?'One row':'First '+preview.length+' rows of the full file'}. Long text is truncated.</p>`+sample)+
       section('Column profile',fieldTable)+section('Frequent values',`<select id="field" aria-label="Profile column">${fields.map((c,i)=>`<option value="${i}" ${selected===i?'selected':''}>${safe(c.name)}</option>`).join('')}</select><div id="frequencies">${frequencies()}</div>`);
   }
   function frequencies(){

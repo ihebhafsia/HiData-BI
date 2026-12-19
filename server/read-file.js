@@ -1,7 +1,8 @@
 import Papa from 'papaparse';
 import {parquetMetadata,parquetReadObjects} from 'hyparquet';
 import {compressors} from 'hyparquet-compressors';
-import {limits,checkSize,profile} from './profile.js';
+import {checkSize,profile} from './profile.js';
+import {maxFileMB,maxFileBytes} from '../ui/file-limits.js';
 
 function csv(text){
   let headers;
@@ -38,7 +39,8 @@ async function parquet(file){
   }
 }
 async function analyze(file,retain){
-  if(!file.size||file.size>limits.bytes)throw Error('Choose a nonempty file up to 5 MB.');
+  if(!file.size)throw Error('This file is empty. Choose a file with data.');
+  if(file.size>maxFileBytes)throw Error(`This file exceeds the ${maxFileMB} MB limit.`);
   const ext=file.name.split('.').pop().toLowerCase();
   const buffer=await file.arrayBuffer();
   if(ext==='parquet')return profile(await parquet(buffer),retain);

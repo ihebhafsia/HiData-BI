@@ -1,5 +1,5 @@
 import {assess} from './quality.js';
-const limits={bytes:5*1024*1024,rows:50000,columns:100,cells:500000};
+const limits={rows:50000,columns:100,cells:500000};
 
 function checkSize(rows,columns){
   if(rows>limits.rows||columns>limits.columns||rows*columns>limits.cells)

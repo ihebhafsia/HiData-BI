@@ -1,5 +1,6 @@
 import {qualityPanel} from './quality.js';
 import {icon} from './icons.js';
+import {maxFileMB} from './file-limits.js';
 // Files and profiles live only in this tab. No raw values go to the report API.
 function createAnalyzer({safe,fmt,pct,section,download,getReport,setFile}){
   let result=null,name='',error='',job=null,selected=0,reader=null;
@@ -12,7 +13,7 @@ function createAnalyzer({safe,fmt,pct,section,download,getReport,setFile}){
       <section class="card drop" id="drop">
         <span class="upload-icon">${icon('upload')}</span>
         <h2>Drop a dataset here</h2>
-        <p>CSV, JSON or Parquet · Up to 5 MB</p>
+        <p>CSV, JSON or Parquet · Up to ${maxFileMB} MB</p>
         <div class="filters">${action('choose','Choose file','upload','primary')}
         ${getReport()?action('example','Try sample data','table'):''}</div>
         ${error?`<p class="coral" role="alert">${safe(error)}</p>`:''}

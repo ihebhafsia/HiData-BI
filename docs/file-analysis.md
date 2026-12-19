@@ -8,7 +8,7 @@ Open the Analyze file page, choose or drop a local file, or use Try sample data.
 - UTF-8 JSON containing a nonempty array of flat records. Use quoted strings for large identifiers to preserve precision in JavaScript.
 - Flat Parquet with supported scalar columns. Expanded metadata size is limited to 24 MiB.
 
-Limits are 5 MiB per file, 50,000 rows, 100 columns, 500,000 cells and 20 seconds of worker runtime. Files stay on the device. The current profile is held in memory until cleared, replaced or reloaded. The profile is separate from the shared UltraTerminal report. The downloaded JSON includes column names, counts, inferred types and numeric ranges. It omits preview rows and frequency examples.
+Limits are 20 MB (20,971,520 bytes) per file, 50,000 rows, 100 columns, 500,000 cells and 20 seconds of worker runtime. Files stay on the device. The current profile is held in memory until cleared, replaced or reloaded. The profile is separate from the shared UltraTerminal report. The downloaded JSON includes column names, counts, inferred types and numeric ranges. It omits preview rows and frequency examples.
 
 ## Interpretation
 
